@@ -1,11 +1,230 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#030303"><title>Oro Customz | January 1, 2027</title><style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 35%,#17130f 0%,#030303 65%);color:#c4ac8f;font-family:Arial,Helvetica,sans-serif;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:1fr auto;text-align:center}main{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;animation:appear 1s ease both}.logo{width:min(280px,65vw);height:auto;margin-bottom:64px}h1{font-size:clamp(28px,5vw,52px);font-weight:400;letter-spacing:-1.5px;margin:0}.line{width:42px;height:1px;background:#c4ac8f;margin:24px 0 30px}.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,4vw,36px)}.number{display:block;font-size:clamp(28px,6vw,48px);font-weight:300;font-variant-numeric:tabular-nums;color:#e2cfb8}.label{display:block;font-size:clamp(8px,2vw,10px);letter-spacing:1.5px;color:#b3b3b3;margin-top:10px}footer{padding:24px;color:#999;font-size:11px;letter-spacing:1px}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){main{animation:none}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
 
-html{margin:0;width:100%;height:100%;background:#030303;overflow:hidden;overscroll-behavior:none}
-body{position:fixed;inset:0;width:100%;height:100%;height:100dvh;min-height:0;overflow:hidden;overscroll-behavior:none;grid-template-rows:minmax(0,1fr) auto}
-main{min-height:0}
-@media(max-height:520px){main{padding:12px 16px}.logo{width:min(220px,55vw);margin-bottom:20px}h1{font-size:clamp(24px,5vw,38px)}.line{margin:12px 0 14px}.number{font-size:clamp(24px,5vw,36px)}.label{margin-top:5px}footer{padding:10px}}
-</style></head><body><main><img class="logo" alt="Oro Customz" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIGlkPSJMYXllcl8xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNDc3LjU0IDMyMC40OCI+PGRlZnM+PHN0eWxlPi5jbHMtMXtmaWxsOiNjNGFjOGY7fTwvc3R5bGU+PC9kZWZzPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTU2NS40NiwyOTUuNjJjLTEuMjYsMy44NywyLjMxLDYuOTUsNi4wMSw2Ljk2aDI4LjQ0Yy0xLjIsMy4xMy0yLjQzLDcuMzgtMy43OCw5aC0zNi43N2wtNC42Niw4LjksNDIuNS0uMDRjMTAuMDYsMCwxMi45OS0xMy45LDE0LjI2LTIxLjc0LjM1LTIuMTQtMi42Ny0zLjM0LTQuODQtMy4zOWgtMjkuODVjLS4xNS0xLjQzLDIuMzQtOC41Nyw0LjA1LTguNThoMzYuNDJsNC4yOS04Ljc1aC0zOC40N0M1NzIuNDcsMjc4LDU2OC45LDI4NS4wMiw1NjUuNDYsMjk1LjYyWk0yODYuMzcsMjg2LjQ2bC0xMS4yNiwyNS40NWMtLjY0LDEuNDMtMS4xLDQuNjIsMS4yMyw2Ljg0LDEuODEsMS43MSwzLjg1LDEuNjksNS4yNiwxLjY5aDM3LjczczQuMTktOS41Nyw0LjE5LTkuNTdsLTM3LjYxLS4xLDEwLjg1LTIzLjQ0aDM3LjM0bDQuNDItOS4yNmgtMzguMTRDMjk0Ljk1LDI3OC4wNiwyODguNjgsMjgxLjI0LDI4Ni4zNywyODYuNDZaTTcwNy42MSwyODcuNzJoMTcuOThsLTE0LjcxLDMyLjcyaDEwLjI2bDE0LjYyLTMyLjcyaDE4LjhsNC4wOC05LjY0aC00Ny4xOUw3MDcuNjEsMjg3LjcyWk00NTYuNTgsMzEwLjY2bC0zMC41Mi0uMDYsMTQuNzYtMzIuNTNoLTEwLjUzbC0xMy42MSwyOS43Yy0xLjI1LDIuNzQtMS42NSw1Ljc5LTEuMTQsOC43Ni4zNywxLjcxLDIuNjUsMy45MSw1LjAyLDMuOTFoMzIuNDljOC4wMS4wMSwxMi4wNi01LjIsMTQuODgtMTEuNDNsMTMuOTUtMzAuOTRoLTEwLjg5TDQ1Ni41OCwzMTAuNjZaTTQ0NS45NSwyMTIuNzljMy43My0zLjgyLDYuNzEtOC4wMSwxMC4wMS0xMi40N2wxMjEuOTctMTgxLjExYy40MS0uNTguOC0xLjE2LDEuMTMtMS43OCwyLjEzLTQuMDIsMi40Mi04LjQ3LjcyLTExLjg5QzU3Ny44NywxLjcxLDU3NS40OSwwLDU3MC44NiwwTDIwNy4xMy4wM2MtMjguMTcuNTItNTIuMDQsMTIuMDEtNjIuNzMsMjcuNDMsMCwwLTE4LjEyLDI2LjgyLTM5Ljc4LDU5LjAzLTMyLjU4LDQ4LjQ2LTczLjI4LDEwOS4xMi03My4yOCwxMDkuMTItMy43LDUuNTItNC4zMiwxMy4wMi0zLjI3LDE4Ljk3LDIuMiwxMi40MiwxMy4xMSwyMS4zMiwyMC41NiwyMC41MWwzNDMuNzEuMDVjMS4yMS0uMSwyLjQyLS4xOSwzLjYzLS4yOUM0MTMuNTEsMjM0LDQzMC41MSwyMjguNjYsNDQ1Ljk1LDIxMi43OVpNMzc2Ljk4LDE3Mi43M2wtMjM2Ljk2LjAyYy0yLjI3LDAtNC44My0xLjU5LTUuODEtMy4zNC0uOTQtMS42Ny0uOS01LjUyLjEzLTcuMDJsNjQuMzMtOTUuMzFjMy4yNS00Ljc2LDExLjgxLTcuNDYsMTcuNjYtNy40NmgyMzYuMzNjNC4yMiwwLDcuNCw1Ljk3LDUuMDIsOS41MmwtNjEuMTMsOTIuMzRDMzkyLjMzLDE2Ny43NywzODUuNjMsMTcyLjczLDM3Ni45OCwxNzIuNzNaTTIxMC41MSwzMDQuMTV2LTkuNzZMMCwyOTkuMjcsMjEwLjUxLDMwNC4xNVpNODkxLjQxLDI3OC4wN2gtMzAuNDhjLTcuMjYsMC0xMi40LDMuNDctMTUuMjIsOS45M2wtOS45MywyMi43NmMtLjczLDEuNjgtLjk3LDQuODkuMzQsNy4yOCwxLjM5LDIuNTEsMy45MiwyLjQxLDUuODMsMi40bDMxLjk2LS4wMmM3LjgxLS4wNCwxMS40OS02LjQsMTMuODktMTEuNzlsOS4zMi0yMC45MmMuNy0xLjU2LDEuNDktMy44Ny0uMzMtNi44OUM4OTUuMTYsMjc4LjExLDg5My4wNCwyNzguMDcsODkxLjQxLDI3OC4wN1pNODc2Ljg5LDMxMC41OWgtMzAuN3MxMC4xNi0yMi45LDEwLjE2LTIyLjloMzAuNDlTODc2Ljg5LDMxMC41OSw4NzYuODksMzEwLjU5Wk0xMjQxLjY1LDMwNC4xNWwyMTAuNTEtNC44OC0yMTAuNTEtNC44OFYzMDQuMTVaTTEzNTcuOTgsMTcxLjg5YzIwLjIxLTE3Ljc0LDM5LjMxLTM1LjQyLDU2LjQyLTU2LjUyLTI1LjM2LDEyLjU5LTUxLjEyLDE5LjAxLTc4LjkxLDE4LjczLTE5LjE4LS4xOS0zNy4zNywzLjcyLTUyLjM1LDE2LjAyLTE3LjI1LDE2LjQ4LTI1LjQyLDM5LjMxLTI1LjI0LDYzLjEuMDUsNy41MS0yLjIxLDE0Ljk3LTUuMzIsMjEuOTIsMCwwLDQuMDEtMS4xNSw5LjQyLTIuODMsMTQuMy00LjQ2LDI3Ljk2LTEwLjc2LDQwLjYtMTguNzlDMTMyMi4wOCwyMDEuMTMsMTM0MC4zNywxODcuMzQsMTM1Ny45OCwxNzEuODlaTTE0NzUuODgsNS40Yy0xLjM5LTIuMTEtNS4zLTUuMzgtOS4wOC01LjM4bC0zNTguMTQtLjAyYy0yMi45Mi4wMS00Ni45OCwxMS4zMS02MC45NSwyOC42OC0xMy43MiwxNy4wNy0yMy44MiwzNC43MS0zNS45Miw1Mi44NGwtNzYuNjYsMTE2LjI0Yy01LjksOC44My01LjY0LDIwLjQ1Ljk5LDI3Ljg4LDUuMzcsNi4wMiwxMi44OSw5LjQ3LDIxLjM0LDkuNWgyODMuNTVjNC4zMi01Ljk3LDcuMS0xMy40MSw3LTIwLjgzLS4xNy0xMy4yNiwyLjE1LTI5LjYsNy4yNS00MS45MmgtMjA4LjU3Yy0yLjYtLjA0LTUuNDQtMS41MS02LjUzLTMuNzgtMS4wNi0yLjE5LS4yNi01LjcxLjk2LTcuNDloMHM2NC45NC05NC4wNCw2NC45NC05NC4wNGM1LjAzLTYuMDYsMTYuMjMtNy40MywyNi41Mi03LjQ2aDIyNC43MmMyLjc1LjAyLDUuMDUsMi4xLDUuMzUsNC44My4xNywxLjUxLS4yLDMuMDQtMS4wNSw0LjNsLTM3LjcxLDU1Ljg5YzMxLjI2LDIuMzEsNzIuOTctNC43LDk3LjQyLTI0Ljk5bDU1LjEtODMuNjJDMTQ3OC4zMiwxMy4yNywxNDc3LjYsOC4wOSwxNDc1Ljg4LDUuNFpNMTEzNS4zOSwyODcuMzNoMjkuNjNsLTM4Ljk0LDIxLjMzYy0uMTEuMjMtMy41MSw3LjQ5LTUuNTIsMTEuNzhoNDcuNjlsNC43Mi05Ljg2aC0zMi4zMmw0MS4xNi0yMi4zNSw0LjA5LTEwLjE2aC00Ny4wM0wxMTM1LjM5LDI4Ny4zM1pNMTAwNi45MSwzMDYuMjhsLTQuODYtMjguMjFoLTExLjk3bC0xOS4zNiw0Mi4zN2gxMC45N2wxMi4zOC0yNi43OSw0LjA5LDI2Ljc5aDYuM2wyNi45OS0yNi41Mi0xMC4yOSwyNi41Mmg5Ljg1bDE4LjM3LTQyLjM3aC0xMi42NEwxMDA2LjkxLDMwNi4yOFpNODUzLjY2LDE1Ni4zOWgzMy45YzE5Ljg4LS4zNiwzOS44OC05Ljg1LDUxLjE2LTI2LjYzbDYwLjg4LTkwLjUzYzUuMjYtNy44Myw4LjQ0LTE2LjIyLDUuNTMtMjUuNjdDMTAwMi42NCw1LjUsOTk0Ljk2LDAsOTg1LjY2LDBoLTM1Ny4wOGwtMzIuODMsNDkuNThjLTEuMTcsMS43NS0xLjgsMy44NS0xLjYsNS45NS4wMy4zOC40NCw0LjA5LDQuNTQsNC4wOWgyOTEuMDdjMi42OS4wMSw1LjQ4LjMzLDYuNDksMi44LjYzLDEuNTQtLjA0LDQuMDgtLjgyLDUuMjJsLTE0LjI1LDIwLjg1Yy0zLjU5LDUuMjYtOC41Nyw3LjgyLTE1LjQsNy44MWwtMjkzLjU3LS4wM2MtMy4yNiwwLTguNDgsMS42NS0xMC4wNyw0LjA1bC04Mi45MywxMjYuOThjLS44LDEuMi0xLjE2LDQuNzMtLjM2LDUuNzIuOC45OSwzLjM5LDIuMTIsNC45LDIuMTJoNjUuMzljNi4xOS4wMiw4LjQxLTIuNDksMTEuNTctNy4xNWw0MS45LTYzLjhjMy4wOC00LjU3LDcuMTQtOC4xOSwxMi44My04LjE5aDE0My44OGw0Ny44OCw3Mi45N2MxLjY4LDIuNiwzLjA4LDQuNiw1LjY5LDUuNjIsMS4wMy40LDIuMTMuNTUsMy4yMy41NWg3Ny42OWMuODEsMCwxLjYtLjIsMi4zMS0uNTgsMS4zNS0uNzMsMi42NS0xLjYyLDIuOTMtMi41MS4yOS0uOTEtLjYyLTMuMTctMS4yMi00LjE1TDg1My42NiwxNTYuMzlaIi8+PC9zdmc+"><h1>January 1, 2027.</h1><div class="line"></div><div class="countdown" role="group" aria-label="Countdown to January 1, 2027, midnight Central Standard Time"><div><span class="number" id="days">00</span><span class="label">DAYS</span></div><div><span class="number" id="hours">00</span><span class="label">HOURS</span></div><div><span class="number" id="minutes">00</span><span class="label">MINUTES</span></div><div><span class="number" id="seconds">00</span><span class="label">SECONDS</span></div></div></main><footer>© <span id="year">2026</span> Oro Customz · Houston, TX</footer><script>
-const target=Date.parse('2027-01-01T00:00:00-06:00');const ids=['days','hours','minutes','seconds'];function tick(){const s=Math.max(0,Math.ceil((target-Date.now())/1000));const values=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60];ids.forEach((id,i)=>document.getElementById(id).textContent=String(values[i]).padStart(2,'0'));document.getElementById('year').textContent=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric'}).format(new Date());}tick();setInterval(tick,250);
-</script></body></html>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#030303" />
+  <title>Oro Customz</title>
+  <meta name="description" content="Custom decals, HTV shirts, windshield banners, and custom plates made to order in Houston, TX."/>
+  <link rel="canonical" href="https://orocustomz.com/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Oro Customz" />
+  <meta property="og:description" content="Custom decals, HTV shirts, windshield banners, and custom plates made to order in Houston, TX."/>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Oro Customz" />
+  <meta property="og:url" content="https://orocustomz.com/" />
+  <meta property="og:image" content="https://orocustomz.com/images/og-imagev3.png" />
+
+  <!-- Site Name for Google -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"Oro Customz",
+  "url":"https://orocustomz.com",
+  "logo":"https://orocustomz.com/images/orocustomz-white.svg",
+  "sameAs":[
+  "https://instagram.com/orocustomz"
+  ]
+}
+</script>
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Oro Customz" />
+  <meta name="twitter:description" content="Custom decals, HTV shirts, windshield banners, and custom plates made to order in Houston, TX." />
+  <meta name="twitter:image" content="https://orocustomz.com/images/og-imagev3.png" />
+
+<link rel="stylesheet" href="styles.css" />
+
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="manifest" href="site.webmanifest">
+
+</head>
+
+<body>
+  <div class="noise"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <a class="brand" href="/" aria-label="Oro Customz home">
+      <img src="images/orocustomz-white.svg" alt="Oro Customz logo" />
+    </a>
+
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#services">SERVICES</a>
+      <a href="#work">WORK</a>
+    </nav>
+
+    <a class="nav-cta" href="#quote">Get Quote</a>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero section-pad">
+      
+      <div class="hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Houston, TX • Decals, Apparel & More</p>
+          <h1>Custom work made to stand out.</h1>
+          <div class="hero-actions">
+            <a class="button button-light" href="#quote">Request a Quote</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Ticker -->
+    <section class="ticker" aria-label="Services ticker">
+      <div class="ticker-track">
+        <div class="ticker-content">
+          <span>VINYL DECALS</span>
+          <span>WINDSHIELD BANNERS</span>
+          <span>CUSTOM PLATES</span>
+          <span>CUSTOM APPAREL</span>
+          <span>TEXT & LOGOS</span>
+          <span>INSTALLS AVAILABLE</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section-pad">
+      <div class="section-title reveal">
+        <p class="eyebrow">SERVICES</p>
+        <h2>Made for vehicles, businesses, and brands.</h2>
+      </div>
+
+      <div class="service-grid">
+        <article class="service-card reveal">
+          <span>01</span>
+          <h3>Vinyl Decals</h3>
+          <p>Premium vinyl decals for vehicles, windows, toolboxes, coolers, and more.</p>
+        </article>
+
+        <article class="service-card reveal delay-1">
+          <span>02</span>
+          <h3>Windshield Banners</h3>
+          <p>Windshield banners made to fit your vehicle with clean cuts and a bold look.</p>
+        </article>
+
+        <article class="service-card reveal delay-2">
+          <span>03</span>
+          <h3>Custom Plates</h3>
+          <p>Personalized plates with usernames, logos, and layered designs. (Display only. Not for use as an official vehicle license plate.)</p>
+        </article>
+
+        <article class="service-card reveal"> 
+          <span>04</span>
+          <h3>Custom Apparel</h3>
+          <p>T-shirts, hoodies, polos, and work apparel customized to complement your style or brand.</p>
+        </article>
+
+        <article class="service-card reveal delay-1">
+          <span>05</span>
+          <h3>Lettering & Logos</h3>
+          <p>Names, usernames, car clubs, business logos, and branding.</p>
+        </article>
+
+        <article class="service-card reveal delay-2">
+          <span>06</span>
+          <h3>Installation Available</h3>
+          <p>Local install help available depending on size, placement, and vehicle.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Recent Work -->
+    <section id="work" class="section-pad">
+      <div class="section-title reveal">
+        <p class="eyebrow">Recent Work</p>
+        <h2>A closer look at our work.</h2> 
+      </div>
+
+      <div class="work-grid">
+        <div class="work-card reveal windshield-photo" style="background-image:url('images/windshield-banner.jpg');">
+          <span>WINDSHIELD BANNERS</span>
+        </div>
+
+        <div class="work-card reveal plate-photo" style="background-image:url('images/custom-plate.JPEG');">
+          <span>CUSTOM PLATES</span>
+        </div>
+
+        <div class="work-card reveal logo-photo" style="background-image:url('images/mosbyjose_decals.jpeg');">
+          <span>VINYL DECALS</span>
+        </div>
+
+        <div class="work-card reveal install-photo" style="background-image:url('images/customer-install.JPEG');">
+          <span>INSTALLATIONS</span>
+        </div>
+
+        <div class="work-card reveal shirts-photo" style="background-image:url('images/custom-shirts.JPEG');">
+          <span>CUSTOM SHIRTS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- How To Order -->
+    <section class="process section-pad">
+      <div class="section-title reveal">
+        <p class="eyebrow">How To Order</p>
+        <h2>From concept to creation.</h2>
+      </div>
+
+      <div class="process-grid">
+        <div class="process-step reveal">
+          <span>01</span>
+          <p>Share your design, sizing, and color preferences.</p>
+        </div>
+
+        <div class="process-step reveal delay-1">
+          <span>02</span>
+          <p>Receive a personalized quote for your order.</p>
+        </div>
+
+        <div class="process-step reveal delay-2">
+          <span>03</span>
+          <p>Submit your deposit to begin production.</p>
+        </div>
+
+        <div class="process-step reveal delay-3">
+          <span>04</span>
+          <p>We'll notify you when your order is ready.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quote -->
+    <section id="quote" class="quote section-pad">
+      <div class="quote-box reveal">
+        <p class="eyebrow">Ready To Order?</p>
+        <h2>Let&rsquo;s bring your vision to life.</h2>
+        <p>Share your ideas, sizing, and color preferences. We&rsquo;ll get back to you with a personalized quote.</p>
+
+        <div class="hero-actions center">
+          <a class="button button-light instagram-link" href="https://instagram.com/orocustomz">Message Us on Instagram</a>
+
+          <a class="button button-dark" href="mailto:orocustomz@gmail.com?subject=Oro%20Customz%20Quote%20Request">
+            Request a Quote by Email
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+  <a href="#top" class="footer-logo" aria-label="Back to top">
+  <img src="images/orocustomz-white.svg" alt="Oro Customz logo" />
+</a>
+  <p>© <span id="year"></span> Oro Customz • Houston, TX</p>
+</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

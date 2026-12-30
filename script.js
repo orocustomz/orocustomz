@@ -37,25 +37,38 @@ const tickerTrack = document.querySelector(".ticker-track");
 if (tickerTrack) {
   const original = tickerTrack.innerHTML;
 
-  while (tickerTrack.scrollWidth < window.innerWidth * 3) {
+  tickerTrack.innerHTML = original.repeat(2);
+
+  while (
+    tickerTrack.scrollWidth <
+    window.innerWidth * 3
+  ) {
     tickerTrack.innerHTML += original;
   }
 
   let position = 0;
-  const speed = 1.2;
+  let lastTime = 0;
+  const speed = 72;
 
-  function animateTicker() {
-    position -= speed;
+  function animateTicker(time) {
+    const delta = lastTime
+      ? Math.min((time - lastTime) / 1000, 0.05)
+      : 0;
 
-    if (Math.abs(position) >= tickerTrack.firstElementChild.offsetWidth) {
-      position = 0;
-    }
+    lastTime = time;
 
-    tickerTrack.style.transform = `translateX(${position}px)`;
+    const width =
+      tickerTrack.firstElementChild.getBoundingClientRect().width;
+
+    position = (position + speed * delta) % width;
+
+    tickerTrack.style.transform =
+      `translateX(${-position}px)`;
+
     requestAnimationFrame(animateTicker);
   }
 
-  animateTicker();
+  requestAnimationFrame(animateTicker);
 }
 
 
@@ -64,7 +77,7 @@ if (tickerTrack) {
 // ========================================
 
 const navLinks = document.querySelectorAll(".desktop-nav a");
-const smoothLinks = document.querySelectorAll('a[href^="#"]');
+const smoothLinks = document.querySelectorAll('a[href^="#"]:not(.footer-logo)');
 const servicesSection = document.querySelector("#services");
 const workSection = document.querySelector("#work");
 
@@ -109,6 +122,8 @@ function updateActiveNav() {
   }
 }
 
+let navAnimationFrame;
+
 smoothLinks.forEach((link) => {
   link.addEventListener("click", (event) => {
     const href = link.getAttribute("href");
@@ -117,25 +132,62 @@ smoothLinks.forEach((link) => {
     const target = document.querySelector(href);
     if (!target) return;
 
-    event.preventDefault();
-    isClickScrolling = true;
+   event.preventDefault();
+cancelAnimationFrame(navAnimationFrame);
 
-    const section = href.replace("#", "");
-    setActive(section);
+isClickScrolling = true;
+setActive(href === "#services" || href === "#work"
+  ? href.substring(1)
+  : "");
 
-    target.scrollIntoView({
-      behavior: "smooth"
-    });
+    const start = window.scrollY;
+    const destination = Math.max(0, Math.min(
+      target.getBoundingClientRect().top + start,
+      document.documentElement.scrollHeight - window.innerHeight
+    ));
 
-    setTimeout(() => {
-      history.replaceState(null, "", window.location.pathname);
-      isClickScrolling = false;
-      updateActiveNav();
-    }, 500);
+    const distance = Math.abs(destination - start);
+    const isMobile = window.innerWidth <= 768;
+
+    const duration = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches ? 0 : isMobile
+      ? Math.min(2200, Math.max(700, distance * 0.65))
+      : Math.min(1600, Math.max(500, distance * 0.45));
+
+    const startTime = performance.now();
+
+    function animateScroll(time) {
+      const progress = duration === 0
+        ? 1
+        : Math.min((time - startTime) / duration, 1);
+
+      const eased = progress * progress * progress *
+        (progress * (progress * 6 - 15) + 10);
+
+      window.scrollTo({
+        top: Math.round(start + (destination - start) * eased),
+        left: 0,
+        behavior: "instant"
+      });
+
+      if (progress < 1) {
+        navAnimationFrame = requestAnimationFrame(animateScroll);
+      } else {
+        history.replaceState(null, "", window.location.pathname);
+        isClickScrolling = false;
+        updateActiveNav();
+      }
+    }
+
+    navAnimationFrame = requestAnimationFrame(animateScroll);
   });
 });
 
-window.addEventListener("scroll", updateActiveNav);
+window.addEventListener("scroll", updateActiveNav, {
+  passive: true
+});
+
 window.addEventListener("load", updateActiveNav);
 
 
@@ -182,18 +234,52 @@ if (instagramLink) {
   });
 }
 
+
+
+
 // ========================================
 // Footer
 // ========================================
 
 document.getElementById("year").textContent = new Date().getFullYear();
+
 document.querySelector(".footer-logo")?.addEventListener("click", (e) => {
   e.preventDefault();
 
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
+  isClickScrolling = true;
+  setActive("");
 
+  const start = window.scrollY;
+  const isMobile = window.innerWidth <= 768;
+
+  const duration = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches ? 0 : isMobile ? 3000 : 1800;
+
+  const startTime = performance.now();
+
+  function scrollToTop(time) {
+    const progress = duration === 0
+      ? 1
+      : Math.max(0, Math.min((time - startTime) / duration, 1));
+
+    const eased = progress * progress * progress *
+      (progress * (progress * 6 - 15) + 10);
+
+    window.scrollTo({
+      top: Math.round(start * (1 - eased)),
+      left: 0,
+      behavior: "instant"
+    });
+
+    if (progress < 1) {
+      requestAnimationFrame(scrollToTop);
+    } else {
+      isClickScrolling = false;
+      updateActiveNav();
+    }
+  }
+
+  requestAnimationFrame(scrollToTop);
   history.replaceState(null, "", window.location.pathname);
 });
