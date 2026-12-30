@@ -25,7 +25,7 @@
 ======================================== */
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 body {
@@ -42,16 +42,7 @@ a {
 }
 
 .noise {
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  opacity: .07;
-  background-image:
-    radial-gradient(circle at 25% 25%, rgba(255,255,255,.4) 0 1px, transparent 1px),
-    radial-gradient(circle at 75% 75%, rgba(255,255,255,.25) 0 1px, transparent 1px);
-  background-size: 28px 28px;
-  mix-blend-mode: overlay;
+  display: none;
 }
 
 .section-pad {
@@ -61,7 +52,7 @@ a {
 }
 
 .eyebrow {
-  color: var(--silver);
+  color: #C4AC8F;
   text-transform: uppercase;
   letter-spacing: 3px;
   font-size: 12px;
@@ -145,15 +136,33 @@ h3 {
   bottom: -6px;
   width: 100%;
   height: 2px;
-  background: #fff;
+  background: #C4AC8F;
   border-radius: 999px;
   transform: translateX(-50%) scaleX(0);
   transform-origin: center;
-  transition: transform 0.16s cubic-bezier(.4,0,.2,1);
+  transition: transform 0.3s cubic-bezier(.4,0,.2,1);
 }
 
+.desktop-nav a:focus-visible,
+.desktop-nav a.active {
+  color: #C4AC8F;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .desktop-nav a:hover {
+    color: #C4AC8F;
+  }
+}
+
+.desktop-nav a:focus-visible::after,
 .desktop-nav a.active::after {
   transform: translateX(-50%) scaleX(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .desktop-nav a:hover::after {
+    transform: translateX(-50%) scaleX(1);
+  }
 }
 
 .nav-cta {
@@ -163,8 +172,17 @@ h3 {
   font-size: 13px;
   font-weight: 800;
   background: rgba(255,255,255,.05);
+  transition: all 0.3s ease;
 }
 
+.nav-cta:hover,
+.nav-cta:focus-visible {
+  background: rgba(196, 172, 143, 0.12);
+  border-color: rgba(196, 172, 143, 0.55);
+  color: #C4AC8F;
+  box-shadow: 0 0 18px rgba(196, 172, 143, 0.10);
+  transform: translateY(-3px);
+}
 
 /* ========================================
    Hero & Buttons
@@ -176,19 +194,12 @@ h3 {
   align-items: center;
   overflow: hidden;
   background:
-    radial-gradient(circle at 80% 20%, rgba(179,179,179,.18), transparent 32%),
-    radial-gradient(circle at 20% 80%, rgba(255,255,255,.08), transparent 34%),
-    linear-gradient(135deg, #030303, #0e0e0e 62%, #050505);
+  radial-gradient(circle at 80% 20%, rgba(196,172,143,.18), transparent 32%),
+  radial-gradient(circle at 20% 80%, rgba(224,205,181,.08), transparent 34%),
+  linear-gradient(135deg, #030303, #0e0e0e 62%, #050505);
 }
 
-.hero-mark {
-  position: absolute;
-  width: min(960px, 130vw);
-  opacity: .035;
-  right: -220px;
-  top: 18%;
-  filter: blur(.2px);
-}
+
 
 .hero-grid {
   width: 100%;
@@ -214,7 +225,7 @@ h3 {
   border-radius: 999px;
   padding: 15px 24px;
   font-weight: 900;
-  transition: transform .22s ease, background .22s ease, border-color .22s ease;
+  transition: all 0.3s ease;
 }
 
 .button:hover {
@@ -222,15 +233,27 @@ h3 {
 }
 
 .button-light {
-  background: var(--white);
-  color: var(--black);
+  background: #C4AC8F;
+  color: #0A0A0A;
+}
+
+.button-light:hover,
+.button-light:focus-visible {
+  background: #E2CFB8;
+  color: #0A0A0A;
 }
 
 .button-dark {
   border: 1px solid var(--line);
   background: rgba(255,255,255,.04);
 }
-
+.button-dark:hover,
+.button-dark:focus-visible {
+  background: rgba(196,172,143,.12);
+  border-color: rgba(196,172,143,.55);
+  color: #C4AC8F;
+  box-shadow: 0 0 18px rgba(196,172,143,.10);
+}
 
 /* ========================================
    Services Ticker
@@ -239,8 +262,8 @@ h3 {
 .ticker {
   overflow: hidden;
   background: #070707;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  border-top: 1px solid rgba(196, 172, 143, 0.30);
+  border-bottom: 1px solid rgba(196, 172, 143, 0.30);
   height: 56px;
   display: flex;
   align-items: center;
@@ -283,7 +306,7 @@ h3 {
 .service-card {
   min-height: 255px;
   padding: 28px;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(196, 172, 143, 0.20);
   border-radius: 28px;
   background:
     linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.025));
@@ -292,14 +315,14 @@ h3 {
 
 .service-card:hover {
   transform: translateY(-8px);
-  border-color: rgba(255,255,255,.28);
+  border-color: rgba(196, 172, 143, 0.45);
   background:
-    linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.035));
+  linear-gradient(160deg, rgba(196,172,143,.12), rgba(196,172,143,.025));
 }
 
 .service-card span,
 .process-step span {
-  color: var(--silver);
+  color: #C4AC8F;
   font-weight: 900;
   letter-spacing: 2px;
   font-size: 13px;
@@ -360,8 +383,8 @@ h3 {
   z-index: 5;
   transform: translateY(-4px) scale(1.03);
   box-shadow:
-    inset 0 0 0 1px rgba(255,255,255,.08),
-    0 8px 40px rgba(20,20,20,.45);
+  inset 0 0 0 2px rgba(196,172,143,.55),
+  0 8px 40px rgba(196,172,143,.10);
 }
 
 .work-card span {
@@ -370,7 +393,18 @@ h3 {
   font-weight: 900;
   color: var(--white);
 }
-
+.work-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,.65) 0%,
+    rgba(0,0,0,.20) 25%,
+    transparent 50%
+  );
+  pointer-events: none;
+}
 .windshield-photo {
   grid-area: banner;
   background-position: center 70%;
@@ -402,7 +436,7 @@ h3 {
 ======================================== */
 
 .process {
-  background: #080808;
+  background: transparent;
   padding-top:80px;
   padding-bottom:50px;
 }
@@ -414,7 +448,7 @@ h3 {
 }
 
 .process-step {
-  border-top: 1px solid var(--silver);
+  border-top: 1px solid rgba(196,172,143,.40);
   padding-top: 24px;
 }
 
@@ -435,18 +469,21 @@ h3 {
 
 .quote-box {
   text-align: center;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(196,172,143,.20);
   border-radius: 42px;
   padding: 78px 28px;
   background:
-    radial-gradient(circle at top, rgba(179,179,179,.18), transparent 40%),
-    linear-gradient(145deg, rgba(255,255,255,.08), rgba(255,255,255,.025));
+  radial-gradient(circle at top, rgba(196,172,143,.18), transparent 40%),
+  linear-gradient(145deg, rgba(255,255,255,.08), rgba(255,255,255,.025));
 }
 
 .quote-box p {
   max-width: 740px;
   margin-left: auto;
   margin-right: auto;
+}
+.quote-box .eyebrow {
+  color: #C4AC8F;
 }
 
 
@@ -455,7 +492,7 @@ h3 {
 ======================================== */
 
 .footer {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid rgba(196,172,143,.30);
   padding: 34px 6%;
   display: flex;
   align-items: center;
@@ -617,5 +654,63 @@ h3 {
     flex-direction: column;
     gap: 18px;
     text-align: center;
+  }
+}
+@media (max-width: 480px) {
+  .hero .eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+}
+@media (max-width: 620px) {
+  #services {
+    padding-bottom: 40px;
+  }
+
+  #work {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .process {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .quote {
+    padding-top: 40px;
+  }
+}
+
+/* Consistent Section Spacing */
+
+#services,
+#work,
+.process,
+.quote {
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+@media (max-width: 620px) {
+  #services,
+  #work,
+  .process,
+  .quote {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+}
+.ticker-track,
+.ticker-content {
+  flex-shrink: 0;
+}
+@media (max-width: 768px) {
+  .noise {
+    display: none;
+    .header {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
   }
 }
